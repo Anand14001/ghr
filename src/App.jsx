@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { drawCertificate, renderBlob, safeFileName, loadTemplate } from './certificate.js'
+import { drawCertificate, renderBlob, certificateFileName, safeFileName, loadTemplate } from './certificate.js'
 import { cleanNames } from './parseNames.js'
 import { Icon, ICONS } from './Icon.jsx'
 const ImportModal = lazy(() => import('./ImportModal.jsx')) // loads the Excel parser only when needed
@@ -48,7 +48,7 @@ export default function App() {
   async function downloadCurrent() {
     if (!current) return
     setBusy(true)
-    try { download(await renderBlob(current, format), `${safeFileName(current)}.${format}`) }
+    try { download(await renderBlob(current, format), certificateFileName(current, format)) }
     finally { setBusy(false) }
   }
 
@@ -64,7 +64,7 @@ export default function App() {
         const base = safeFileName(names[i])
         const n = (used.get(base.toLowerCase()) ?? 0) + 1
         used.set(base.toLowerCase(), n)
-        zip.file(`${base}${n > 1 ? ` (${n})` : ''}.${format}`, await renderBlob(names[i], format))
+        zip.file(certificateFileName(names[i], format, n), await renderBlob(names[i], format))
         setProgress(Math.round(((i + 1) / names.length) * 100))
         await new Promise((r) => setTimeout(r, 0)) // keep UI responsive
       }

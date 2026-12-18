@@ -83,3 +83,7 @@ export async function renderBlob(name, format) {
 
 export const safeFileName = (name) =>
   name.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'certificate'
+
+// e.g. "Asha Raman" -> "Asha-Raman-ghr-2026-certificate.png"; `n` > 1 disambiguates duplicate names
+export const certificateFileName = (name, format, n = 1) =>
+  `${safeFileName(name).replace(/\s+/g, '-')}${n > 1 ? `-${n}` : ''}-ghr-2026-certificate.${format}`
