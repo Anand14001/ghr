@@ -1,10 +1,10 @@
-import * as XLSX from 'xlsx'
 
 const HEADER_RE = /name|participant|student|runner|attendee/i
 const SERIAL_RE = /^(s\.?\s?no\.?|sr\.?\s?no\.?|sl\.?\s?no\.?|#|id|serial.*|email.*|phone.*|mobile.*)$/i
 
 // Read a .csv / .xlsx / .xls file and return a clean list of names.
 export async function parseNamesFromFile(file) {
+  const XLSX = await import('xlsx')
   const buf = await file.arrayBuffer()
   const wb = XLSX.read(buf, { type: 'array' })
   const sheet = wb.Sheets[wb.SheetNames[0]]

@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { drawCertificate, renderBlob, safeFileName, loadTemplate } from './certificate.js'
 import { cleanNames } from './parseNames.js'
 import { Icon, ICONS } from './Icon.jsx'
-import ImportModal from './ImportModal.jsx'
+const ImportModal = lazy(() => import('./ImportModal.jsx')) // loads the Excel parser only when needed
 
 function download(blob, filename) {
   const url = URL.createObjectURL(blob)
@@ -176,7 +176,11 @@ export default function App() {
         </section>
       </main>
 
-      {importOpen && <ImportModal onClose={() => setImportOpen(false)} onAdd={addImported} />}
+      {importOpen && (
+        <Suspense fallback={null}>
+          <ImportModal onClose={() => setImportOpen(false)} onAdd={addImported} />
+        </Suspense>
+      )}
 
       <footer className="pb-8 text-center text-xs text-stone-400">Everything runs in your browser — no data is uploaded.</footer>
     </div>
