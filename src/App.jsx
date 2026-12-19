@@ -81,7 +81,7 @@ export default function App() {
     <div className="min-h-screen">
       <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 sm:px-6">
-          <span className="grid size-9 place-items-center rounded-lg bg-brand-100 text-brand-700"><Icon d={ICONS.leaf} /></span>
+          <img src="/logo.png" alt="Heartfulness" width="44" height="44" className="size-11 shrink-0 object-contain" />
           <div>
             <h1 className="text-base font-semibold leading-tight sm:text-lg">Certificate Generator</h1>
             <p className="text-xs text-stone-500 sm:text-sm">Green Heartfulness Run · Global Run Participation</p>
