@@ -1,15 +1,15 @@
-// Certificate renderer: the supplied design is the template (public/template.png, 989x738,
-// sample name removed). The recipient name is drawn on top at the exact original position/size.
-export const BASE_W = 989
-export const BASE_H = 738
-export const SCALE = 2 // export at 1978 x 1476
+// Certificate renderer: the supplied design is the template (public/template.png, 1600x1194,
+// blank dotted line). The recipient name is drawn on top at the exact original position/size.
+export const BASE_W = 1600
+export const BASE_H = 1194
+export const SCALE = 1 // export at the template's native 1600 x 1194
 
 // Geometry measured from the supplied design (ink bounds of the original sample name)
-const NAME_CENTER_X = 495 // ink centre of the original name
-const NAME_BASELINE_Y = 301
+const NAME_CENTER_X = 800 // page centre
+const NAME_BASELINE_Y = 488 // sits just above the dotted line (y=496)
 const NAME_REF_TEXT = 'Thanishka'
-const NAME_REF_WIDTH = 141 // ink width (px) of the original sample name
-const NAME_MAX_WIDTH = 440 // keeps clear of "Thank you" on the left of the dotted line
+const NAME_REF_WIDTH = 228 // ink width (px) of the reference name at this size
+const NAME_MAX_WIDTH = 820 // keeps clear of "Thank you" on the left of the dotted line
 const NAME_COLOR = '#1c1c1c'
 const FONT = '"Noto Serif"'
 

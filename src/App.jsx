@@ -154,7 +154,7 @@ export default function App() {
         {/* Preview */}
         <section className="min-w-0 lg:order-2 lg:sticky lg:top-6">
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white p-2 shadow-sm sm:p-3">
-            <canvas ref={canvasRef} className={`block h-auto w-full rounded-lg ${current ? '' : 'opacity-60'}`} style={{ aspectRatio: '989 / 738' }} aria-label={`Certificate preview for ${previewName}`} />
+            <canvas ref={canvasRef} className={`block h-auto w-full rounded-lg ${current ? '' : 'opacity-60'}`} style={{ aspectRatio: '1600 / 1194' }} aria-label={`Certificate preview for ${previewName}`} />
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
